@@ -31,7 +31,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - run: python -m pip install --upgrade pip
-      - run: pip install -e ".[test]" ${{ matrix.pygame }}
+      - run: pip install -e . --no-deps && pip install pytest ${{ matrix.pygame }}
       - run: pytest
       - run: pip install build && python -m build --sdist --wheel
 
@@ -45,5 +45,14 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install --upgrade pip
       - run: pip install -e . --no-deps && pip install pytest
-      - run: python -c "import pygame_spritesheetgen as p; print(p.parse_sprite_sheet('{\"frames\": {\"a\": {\"frame\": {\"x\": 0, \"y\": 0, \"w\": 1, \"h\": 1}}}}').frame('a').size)"
+      - name: The parsers import and parse without Pygame
+        run: |
+          python - <<'EOF'
+          import sys
+          import pygame_spritesheetgen as psg
+          sheet = psg.parse_sprite_sheet('{"frames": {"a": {"frame": {"x": 0, "y": 0, "w": 3, "h": 4}}}}', image="a.png")
+          assert sheet.frame("a").size == psg.Size(3, 4)
+          assert "pygame" not in sys.modules
+          print("core without pygame: ok")
+          EOF
       - run: pytest
