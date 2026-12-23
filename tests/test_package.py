@@ -62,7 +62,7 @@ def test_public_api_matches_the_docs():
 def test_assets_are_what_the_generator_draws(pygame_mod):
     pytest.importorskip("pygame")
     built = placeholders.build()
-    on_disk = {str(path.relative_to(ASSETS)): path for path in ASSETS.rglob("*.*")}
+    on_disk = {path.relative_to(ASSETS).as_posix(): path for path in ASSETS.rglob("*.*")}  # one separator on every OS
     assert set(built) == set(on_disk)
     for name, data in built.items():
         if name.endswith(".png"):
