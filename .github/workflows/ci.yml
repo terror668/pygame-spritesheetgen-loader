@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test:
+    name: "Python ${{ matrix.python-version }} / ${{ matrix.pygame }} / ${{ matrix.os }}"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+        pygame: ["pygame", "pygame-ce"]
+        include:
+          - os: windows-latest
+            python-version: "3.12"
+            pygame: pygame
+    env:
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+      PYGAME_HIDE_SUPPORT_PROMPT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e ".[test]" ${{ matrix.pygame }}
+      - run: pytest
+      - run: pip install build && python -m build --sdist --wheel
+
+  core-without-pygame:
+    name: "Parsers without Pygame"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e . --no-deps && pip install pytest
+      - run: python -c "import pygame_spritesheetgen as p; print(p.parse_sprite_sheet('{\"frames\": {\"a\": {\"frame\": {\"x\": 0, \"y\": 0, \"w\": 1, \"h\": 1}}}}').frame('a').size)"
+      - run: pytest

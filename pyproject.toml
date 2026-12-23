@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygame-spritesheetgen-loader"
+version = "1.0.0"
+description = "Pygame loader for TexturePacker, Aseprite and SpriteSheetGen sprite sheets: slices Surfaces and plays frame animations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "terror668" }]
+keywords = ["pygame", "spritesheet", "sprite sheet", "texturepacker", "aseprite", "animation", "gamedev", "2d"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Games/Entertainment",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = ["pygame>=2.1"]
+
+[project.urls]
+Homepage = "https://github.com/terror668/pygame-spritesheetgen-loader"
+Changelog = "https://github.com/terror668/pygame-spritesheetgen-loader/blob/main/CHANGELOG.md"
+Issues = "https://github.com/terror668/pygame-spritesheetgen-loader/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pygame_spritesheetgen = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -ra"

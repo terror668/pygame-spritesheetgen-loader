@@ -1,0 +1,115 @@
+{
+  "frames": [
+    {
+      "filename": "box.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 16
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "filename": "tri.png",
+      "frame": {
+        "x": 20,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 20,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 20,
+        "h": 20
+      }
+    },
+    {
+      "filename": "bar.png",
+      "frame": {
+        "x": 42,
+        "y": 0,
+        "w": 30,
+        "h": 6
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 2,
+        "w": 30,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 30,
+        "h": 10
+      }
+    },
+    {
+      "filename": "dot_half.png",
+      "frame": {
+        "x": 50,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 8,
+        "h": 8
+      }
+    }
+  ],
+  "animations": {
+    "flash": [
+      "box.png",
+      "dot_half.png"
+    ],
+    "all": [
+      "box.png",
+      "tri.png",
+      "bar.png",
+      "dot_half.png"
+    ]
+  },
+  "meta": {
+    "app": "pygame-spritesheetgen-loader placeholders (TexturePacker JSON array layout)",
+    "version": "1.0.0",
+    "image": "atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 96,
+      "h": 40
+    },
+    "scale": "1"
+  }
+}

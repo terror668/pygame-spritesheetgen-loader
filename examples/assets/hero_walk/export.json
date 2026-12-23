@@ -1,0 +1,22 @@
+{
+  "processor": "pygame-spritesheetgen-loader placeholders 1.0.0",
+  "sourceFrames": 8,
+  "decodedFrames": 8,
+  "frameCount": 8,
+  "fps": 10,
+  "width": 128,
+  "height": 64,
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "columns": 4,
+  "rows": 2,
+  "animationName": "hero_walk",
+  "settings": {
+    "ends": false
+  },
+  "files": [
+    "sheet.png",
+    "sheet.json",
+    "export.json"
+  ]
+}
